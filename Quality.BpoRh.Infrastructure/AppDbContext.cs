@@ -26,4 +26,13 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Vacancy>().Property(p => p.Title).HasMaxLength(180).IsRequired();
         builder.Entity<Vacancy>().Property(p => p.Status).HasMaxLength(32).HasDefaultValue("Open");
     }
+    // OPCIONAL: nomes de tabelas do Identity em snake_case
+    builder.Entity<IdentityUser>().ToTable("aspnet_users");
+    builder.Entity<IdentityRole>().ToTable("aspnet_roles");
+    builder.Entity<IdentityUserRole<string>>().ToTable("aspnet_user_roles");
+    builder.Entity<IdentityUserClaim<string>>().ToTable("aspnet_user_claims");
+    builder.Entity<IdentityUserLogin<string>>().ToTable("aspnet_user_logins");
+    builder.Entity<IdentityRoleClaim<string>>().ToTable("aspnet_role_claims");
+    builder.Entity<IdentityUserToken<string>>().ToTable("aspnet_user_tokens");
+
 }

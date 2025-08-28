@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\bporh\\project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{843ECBC7-B52F-4294-BFF6-590C4BEBDA89}|Quality.BpoRh.Infrastructure\\Quality.BpoRh.Infrastructure.csproj|c:\\bporh\\project\\quality.bporh.infrastructure\\quality.bporh.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{843ECBC7-B52F-4294-BFF6-590C4BEBDA89}|Quality.BpoRh.Infrastructure\\Quality.BpoRh.Infrastructure.csproj|solutionrelative:quality.bporh.infrastructure\\quality.bporh.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3C5C0D50-4D8E-446B-8F93-D50C297A6FCD}|Quality.BpoRh.Web\\Quality.BpoRh.Web.csproj|c:\\bporh\\project\\quality.bporh.web\\quality.bporh.web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{3C5C0D50-4D8E-446B-8F93-D50C297A6FCD}|Quality.BpoRh.Web\\Quality.BpoRh.Web.csproj|solutionrelative:quality.bporh.web\\quality.bporh.web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{863B8E87-FD8E-478B-8911-A4237609F6B5}|Quality.BpoRh.Domain\\Quality.BpoRh.Domain.csproj|c:\\bporh\\project\\quality.bporh.domain\\quality.bporh.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{863B8E87-FD8E-478B-8911-A4237609F6B5}|Quality.BpoRh.Domain\\Quality.BpoRh.Domain.csproj|solutionrelative:quality.bporh.domain\\quality.bporh.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Quality.BpoRh.Infrastructure",
+              "DocumentMoniker": "C:\\bporh\\project\\Quality.BpoRh.Infrastructure\\Quality.BpoRh.Infrastructure.csproj",
+              "RelativeDocumentMoniker": "Quality.BpoRh.Infrastructure\\Quality.BpoRh.Infrastructure.csproj",
+              "ToolTip": "C:\\bporh\\project\\Quality.BpoRh.Infrastructure\\Quality.BpoRh.Infrastructure.csproj*",
+              "RelativeToolTip": "Quality.BpoRh.Infrastructure\\Quality.BpoRh.Infrastructure.csproj*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-08-28T01:11:52.171Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Quality.BpoRh.Web",
+              "DocumentMoniker": "C:\\bporh\\project\\Quality.BpoRh.Web\\Quality.BpoRh.Web.csproj",
+              "RelativeDocumentMoniker": "Quality.BpoRh.Web\\Quality.BpoRh.Web.csproj",
+              "ToolTip": "C:\\bporh\\project\\Quality.BpoRh.Web\\Quality.BpoRh.Web.csproj",
+              "RelativeToolTip": "Quality.BpoRh.Web\\Quality.BpoRh.Web.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-08-28T01:11:47.102Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Quality.BpoRh.Domain",
+              "DocumentMoniker": "C:\\bporh\\project\\Quality.BpoRh.Domain\\Quality.BpoRh.Domain.csproj",
+              "RelativeDocumentMoniker": "Quality.BpoRh.Domain\\Quality.BpoRh.Domain.csproj",
+              "ToolTip": "C:\\bporh\\project\\Quality.BpoRh.Domain\\Quality.BpoRh.Domain.csproj",
+              "RelativeToolTip": "Quality.BpoRh.Domain\\Quality.BpoRh.Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-08-28T01:10:10.576Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

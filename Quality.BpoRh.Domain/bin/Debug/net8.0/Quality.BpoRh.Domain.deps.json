@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Quality.BpoRh.Domain/1.0.0": {
+        "runtime": {
+          "Quality.BpoRh.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Quality.BpoRh.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

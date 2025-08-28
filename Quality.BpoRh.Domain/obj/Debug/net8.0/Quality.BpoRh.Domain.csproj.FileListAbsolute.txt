@@ -1,0 +1,11 @@
+C:\bporh\project\Quality.BpoRh.Domain\bin\Debug\net8.0\Quality.BpoRh.Domain.deps.json
+C:\bporh\project\Quality.BpoRh.Domain\bin\Debug\net8.0\Quality.BpoRh.Domain.dll
+C:\bporh\project\Quality.BpoRh.Domain\bin\Debug\net8.0\Quality.BpoRh.Domain.pdb
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\Quality.BpoRh.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\Quality.BpoRh.Domain.AssemblyInfoInputs.cache
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\Quality.BpoRh.Domain.AssemblyInfo.cs
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\Quality.BpoRh.Domain.csproj.CoreCompileInputs.cache
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\Quality.BpoRh.Domain.dll
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\refint\Quality.BpoRh.Domain.dll
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\Quality.BpoRh.Domain.pdb
+C:\bporh\project\Quality.BpoRh.Domain\obj\Debug\net8.0\ref\Quality.BpoRh.Domain.dll

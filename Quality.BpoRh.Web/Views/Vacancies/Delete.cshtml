@@ -1,0 +1,9 @@
+@model Quality.BpoRh.Domain.Vacancy
+@{ ViewData["Title"] = "Excluir Vaga"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+<h2>Excluir Vaga</h2>
+<div class="alert alert-danger">Tem certeza que deseja excluir a vaga <strong>@Model.Title</strong>?</div>
+<form method="post">
+  <input type="hidden" asp-for="Id" />
+  <button class="btn btn-danger" type="submit"><i class="bi bi-trash"></i> Excluir</button>
+  <a class="btn btn-secondary" href="/Vacancies">Cancelar</a>
+</form>

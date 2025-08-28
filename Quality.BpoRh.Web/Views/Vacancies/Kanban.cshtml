@@ -1,0 +1,32 @@
+@model IEnumerable<Quality.BpoRh.Domain.Vacancy>
+@{ ViewData["Title"] = "Kanban de Vagas"; Layout = "~/Views/Shared/_Layout.cshtml"; 
+   var open = Model.Where(v => v.Status == "Open");
+   var paused = Model.Where(v => v.Status == "Paused");
+   var closed = Model.Where(v => v.Status == "Closed"); }
+<h2>Kanban de Vagas</h2>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card border-primary">
+      <div class="card-header bg-primary text-white">Abertas</div>
+      <div class="card-body bg-light">
+        @foreach (var v in open) { <div class="card mb-2"><div class="card-body"><div class="fw-bold">@v.Title</div><div class="text-muted">@v.Department</div></div></div> }
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-warning">
+      <div class="card-header bg-warning">Pausadas</div>
+      <div class="card-body bg-light">
+        @foreach (var v in paused) { <div class="card mb-2"><div class="card-body"><div class="fw-bold">@v.Title</div><div class="text-muted">@v.Department</div></div></div> }
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-secondary">
+      <div class="card-header bg-secondary text-white">Fechadas</div>
+      <div class="card-body bg-light">
+        @foreach (var v in closed) { <div class="card mb-2"><div class="card-body"><div class="fw-bold">@v.Title</div><div class="text-muted">@v.Department</div></div></div> }
+      </div>
+    </div>
+  </div>
+</div>

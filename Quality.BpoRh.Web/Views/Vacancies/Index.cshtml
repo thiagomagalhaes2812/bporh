@@ -1,0 +1,26 @@
+@model IEnumerable<Quality.BpoRh.Domain.Vacancy>
+@{ ViewData["Title"] = "Vagas"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Vagas</h2>
+  <div>
+    <a class="btn btn-outline-secondary me-2" href="/Vacancies/Kanban"><i class="bi bi-columns-gap"></i> Kanban</a>
+    <a class="btn btn-primary" href="/Vacancies/Create"><i class="bi bi-plus-circle"></i> Nova Vaga</a>
+  </div>
+</div>
+<table class="table table-striped align-middle">
+  <thead><tr><th>Titulo</th><th>Departamento</th><th>Status</th><th>Criada em</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var v in Model)
+  {
+    <tr>
+      <td>@v.Title</td><td>@v.Department</td>
+      <td><span class="badge bg-info">@v.Status</span></td>
+      <td>@v.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-primary" href="/Vacancies/Edit/@v.Id"><i class="bi bi-pencil-square"></i></a>
+        <a class="btn btn-sm btn-outline-danger" href="/Vacancies/Delete/@v.Id"><i class="bi bi-trash"></i></a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>

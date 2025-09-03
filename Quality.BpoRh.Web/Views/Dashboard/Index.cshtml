@@ -1,23 +1,179 @@
-@{ ViewData["Title"] = "Dashboard"; Layout = "~/Views/Shared/_Layout.cshtml"; }
-<h2 class="mb-4">Dashboard</h2>
-<div class="row g-3">
-  <div class="col-md-3"><div class="card text-bg-primary"><div class="card-body">
-    <div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Vagas Abertas</span><i class="bi bi-briefcase fs-3"></i></div>
-    <div class="display-6">@ViewBag.KpiOpenVacancies</div>
-  </div></div></div>
-  <div class="col-md-3"><div class="card text-bg-success"><div class="card-body">
-    <div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Onboarding a Vencer</span><i class="bi bi-person-check fs-3"></i></div>
-    <div class="display-6">@ViewBag.KpiOnboardingDue</div>
-  </div></div></div>
-  <div class="col-md-3"><div class="card text-bg-warning"><div class="card-body">
-    <div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Pesquisas Ativas</span><i class="bi bi-graph-up fs-3"></i></div>
-    <div class="display-6">@ViewBag.KpiActiveSurveys</div>
-  </div></div></div>
-  <div class="col-md-3"><div class="card text-bg-danger"><div class="card-body">
-    <div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Pendencias Lideranca</span><i class="bi bi-exclamation-triangle fs-3"></i></div>
-    <div class="display-6">@ViewBag.KpiLeaderPendings</div>
-  </div></div></div>
+@{
+    ViewData["Title"] = "Dashboard Executivo";
+}
+
+<div class="row g-4">
+  <!-- KPI 1 -->
+  <div class="col-sm-6 col-lg-3">
+    <div class="card card-kpi card-kpi-primary">
+      <div class="card-body">
+        <span class="d-inline-flex align-items-center justify-content-center text-white"
+              style="background: var(--quality-primary); width:40px; height:40px; border-radius:8px; font-size:22px;">
+          <!-- ícone inline, independe de CDN -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Z"/><path d="M3 21a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <div>
+          <div class="text-body-secondary">Vagas Abertas</div>
+          <div class="display-6 fw-semibold">12</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI 2 -->
+  <div class="col-sm-6 col-lg-3">
+    <div class="card card-kpi card-kpi-primary">
+      <div class="card-body">
+        <span class="d-inline-flex align-items-center justify-content-center text-white"
+              style="background: var(--quality-primary); width:40px; height:40px; border-radius:8px; font-size:22px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="text-body-secondary">Onboardings no Mês</div>
+          <div class="display-6 fw-semibold">7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI 3 -->
+  <div class="col-sm-6 col-lg-3">
+    <div class="card card-kpi card-kpi-primary">
+      <div class="card-body">
+        <span class="d-inline-flex align-items-center justify-content-center text-white"
+              style="background: var(--quality-primary); width:40px; height:40px; border-radius:8px; font-size:22px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+            <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+            <path d="M8 14c1.2 1.3 2.7 2 4 2s2.8-.7 4-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="text-body-secondary">eNPS</div>
+          <div class="display-6 fw-semibold">68</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI 4 -->
+  <div class="col-sm-6 col-lg-3">
+    <div class="card card-kpi card-kpi-primary">
+      <div class="card-body">
+        <span class="d-inline-flex align-items-center justify-content-center text-white"
+              style="background: var(--quality-primary); width:40px; height:40px; border-radius:8px; font-size:22px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M4 20V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 20v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 20v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="text-body-secondary">Desempenho (Média)</div>
+          <div class="display-6 fw-semibold">4,2</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="mt-4">
-  <a class="btn btn-outline-light text-dark border" href="/Vacancies"><i class="bi bi-arrow-right-circle"></i> Ir para Vagas</a>
+
+<div class="row g-4 mt-1">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <strong>Contratações e Desligamentos (últimos 6 meses)</strong>
+      </div>
+      <div class="card-body" style="min-height:280px;">
+        <!-- Chart.js se existir; senão, SVG fallback -->
+        <canvas id="chartTurnover" height="110" style="display:block; width:100%;"></canvas>
+        <div id="chartTurnoverSvg" class="d-none" style="width:100%; height:280px;"></div>
+      </div>
+    </div>
+  </div>
 </div>
+
+@section Scripts {
+  <script>
+    (function () {
+      const labels = ['Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago'];
+      const hires  = [5,7,6,8,4,9];
+      const exits  = [2,3,4,3,2,5];
+      const root = getComputedStyle(document.documentElement);
+      const primary = (root.getPropertyValue('--quality-primary') || '#7a117a').trim();
+      const primaryRgb = (root.getPropertyValue('--quality-primary-rgb') || '122,17,122').trim();
+      const slate = '#64748b';
+
+      function renderSVG(containerId){
+        const el = document.getElementById(containerId);
+        const wrap = el;
+        if (!wrap) return;
+        const W = wrap.clientWidth || 600;
+        const H = wrap.clientHeight || 280;
+        const m = { top: 12, right: 16, bottom: 32, left: 36 };
+        const w = Math.max(200, W - m.left - m.right);
+        const h = Math.max(120, H - m.top - m.bottom);
+        const max = Math.max(...hires, ...exits, 1);
+        const y = (val) => h - (val / max) * h;
+        const gw = w / labels.length, gap = 6, bw = Math.max(8, (gw - gap) / 2 - 6);
+
+        const parts = [`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">`];
+        parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`);
+        const steps = Math.min(5, max);
+        for (let i = 0; i <= steps; i++) {
+          const val = (max / steps) * i, yy = m.top + y(val);
+          parts.push(`<line x1="${m.left}" y1="${yy}" x2="${W - m.right}" y2="${yy}" stroke="#e5e7eb" stroke-width="1"/>`);
+          parts.push(`<text x="${m.left - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#6b7280">${Math.round(val)}</text>`);
+        }
+        labels.forEach((lab, i) => {
+          const gx = m.left + i * gw + 6;
+          const hA = h - y(hires[i]), xA = gx, yA = m.top + y(hires[i]);
+          parts.push(`<rect x="${xA}" y="${yA}" width="${bw}" height="${hA}" fill="rgba(${primaryRgb},0.25)" stroke="${primary}" stroke-width="2" rx="6" />`);
+          const hB = h - y(exits[i]), xB = gx + bw + gap, yB = m.top + y(exits[i]);
+          parts.push(`<rect x="${xB}" y="${yB}" width="${bw}" height="${hB}" fill="rgba(100,116,139,0.25)" stroke="${slate}" stroke-width="2" rx="6" />`);
+          const cx = gx + bw + gap/2;
+          parts.push(`<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#374151">${lab}</text>`);
+        });
+        parts.push(`</svg>`);
+        wrap.innerHTML = parts.join('');
+      }
+
+      function renderChartJs(){
+        const el = document.getElementById('chartTurnover');
+        if (!el || !window.Chart) return false;
+        new Chart(el, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Contratações', data: hires, backgroundColor: `rgba(${primaryRgb},0.25)`, borderColor: primary, borderWidth: 2, borderRadius: 6 },
+              { label: 'Desligamentos', data: exits, backgroundColor: 'rgba(100,116,139,0.25)', borderColor: '#64748b', borderWidth: 2, borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12 } }, tooltip: { mode: 'index', intersect: false } },
+            scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 } } }
+          }
+        });
+        return true;
+      }
+
+      // tenta Chart.js; se não houver, usa SVG
+      const ok = renderChartJs();
+      if (!ok) {
+        document.getElementById('chartTurnover').style.display = 'none';
+        const fallback = document.getElementById('chartTurnoverSvg');
+        fallback.classList.remove('d-none');
+        function draw(){ renderSVG('chartTurnoverSvg'); }
+        window.addEventListener('resize', draw); draw();
+      }
+    })();
+  </script>
+}

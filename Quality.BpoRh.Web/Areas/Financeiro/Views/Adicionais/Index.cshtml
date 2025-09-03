@@ -1,0 +1,42 @@
+@model IEnumerable<Quality.BpoRh.Domain.Financeiro.PlanoAdicional>
+@{
+    ViewData["Title"] = "Planos Adicionais";
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2>Adicionais</h2>
+  <a class="btn btn-primary" style="background:#7a117a;border-color:#7a117a" asp-action="Create">Novo Adicional</a>
+</div>
+@if (TempData["ok"] != null) { <div class="alert alert-success">@TempData["ok"]</div> }
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Nome</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Ativo</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+      @foreach (var a in Model)
+      {
+        <tr>
+          <td>@a.Nome</td>
+          <td>@(a.PrecoPorFuncionario ? "Por funcionário" : "Fixo")</td>
+          <td>@a.ValorBase.ToString("C")</td>
+          <td>@(a.Ativo ? "Sim" : "Não")</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@a.Id">Editar</a>
+            <form method="post" asp-action="Delete" asp-route-id="@a.Id" class="d-inline" onsubmit="return confirm('Remover adicional?');">
+              <button class="btn btn-sm btn-outline-danger">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+</div>

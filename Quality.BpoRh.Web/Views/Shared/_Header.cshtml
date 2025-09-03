@@ -1,0 +1,33 @@
+<div class="container-fluid d-flex align-items-center gap-2">
+  <!-- botão mobile -->
+  <button class="header-toggler px-2 d-lg-none" type="button" data-sidebar-toggle aria-label="Abrir menu">
+    <i class="icon icon-lg cil-menu"></i>
+  </button>
+
+  <a class="header-brand d-none d-md-flex" asp-controller="Dashboard" asp-action="Index">
+    <span class="fw-semibold">Quality BPO RH</span>
+  </a>
+
+  <div class="flex-grow-1 d-none d-md-block">
+    <form method="get" action="#" class="ms-auto" style="max-width:360px">
+      <input class="form-control" type="search" placeholder="Pesquisar..." aria-label="Pesquisar" />
+    </form>
+  </div>
+
+  <ul class="header-nav ms-auto">
+    <li class="nav-item dropdown">
+      <a class="nav-link py-0" data-coreui-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+        <div class="avatar">Q</div>
+      </a>
+      <div class="dropdown-menu dropdown-menu-end pt-0">
+        <div class="dropdown-header bg-body-secondary text-body-secondary fw-semibold py-2">Conta</div>
+        <a class="dropdown-item" href="#"><i class="icon me-2 cil-user"></i> Perfil</a>
+        <a class="dropdown-item" href="#"><i class="icon me-2 cil-settings"></i> Preferências</a>
+        <div class="dropdown-divider"></div>
+        <form asp-controller="Auth" asp-action="Logout" method="post">
+          <button class="dropdown-item"><i class="icon me-2 cil-account-logout"></i> Sair</button>
+        </form>
+      </div>
+    </li>
+  </ul>
+</div>

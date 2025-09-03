@@ -1,0 +1,195 @@
+@model Quality.BpoRh.Web.Areas.Financeiro.Models.ClienteCreateVm
+@using Quality.BpoRh.Domain.Financeiro
+@{
+    var isEdit = ViewBag.Id != null;
+    ViewData["Title"] = isEdit ? "Editar Cliente" : "Novo Cliente";
+}
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" class="row g-3">
+    <div class="col-md-3">
+        <label class="form-label">Documento Tipo</label>
+        <select class="form-select" asp-for="DocumentoTipo" asp-items="Html.GetEnumSelectList<DocumentoTipo>()"></select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Documento (CPF/CNPJ)</label>
+        <input class="form-control" asp-for="Documento" id="doc" />
+        <span class="text-danger" asp-validation-for="Documento"></span>
+        <div class="form-text">Validação server-side ativa; máscara automática.</div>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Razão Social / Nome</label>
+        <input class="form-control" asp-for="NomeRazao" />
+        <span class="text-danger" asp-validation-for="NomeRazao"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Qtd. Clientes (opcional)</label>
+        <input class="form-control" asp-for="QuantidadeClientes" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Qtd. Funcionários *</label>
+        <input class="form-control" asp-for="QuantidadeFuncionarios" />
+        <span class="text-danger" asp-validation-for="QuantidadeFuncionarios"></span>
+    </div>
+
+    <div class="col-12"><hr /></div>
+    <h5>Endereço</h5>
+
+    <div class="col-md-6">
+        <label class="form-label">Logradouro</label>
+        <input class="form-control" asp-for="Logradouro" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Número</label>
+        <input class="form-control" asp-for="Numero" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Complemento</label>
+        <input class="form-control" asp-for="Complemento" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Bairro</label>
+        <input class="form-control" asp-for="Bairro" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Cidade</label>
+        <input class="form-control" asp-for="Cidade" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">UF</label>
+        <input class="form-control" asp-for="Uf" maxlength="2" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">CEP</label>
+        <input class="form-control" asp-for="Cep" id="cep" />
+    </div>
+
+    <div class="col-12"><hr /></div>
+    <h5>Contatos — E-mails</h5>
+
+    <div id="emails">
+        @for (int i = 0; i < (Model.Emails?.Count ?? 0); i++)
+        {
+            <div class="row g-2 align-items-end mb-2 email-row">
+                <div class="col-md-5">
+                    <label class="form-label">E-mail</label>
+                    <input class="form-control" name="Emails[@i].Email" value="@Model.Emails![i].Email" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Nome</label>
+                    <input class="form-control" name="Emails[@i].Nome" value="@Model.Emails![i].Nome" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Função</label>
+                    <input class="form-control" name="Emails[@i].Funcao" value="@Model.Emails![i].Funcao" />
+                </div>
+            </div>
+        }
+    </div>
+    <div class="col-12">
+        <button type="button" class="btn btn-outline-primary" onclick="addEmail()">Adicionar e-mail</button>
+    </div>
+
+    <div class="col-12"><hr /></div>
+    <h5>Contatos — Telefones</h5>
+
+    <div id="tels">
+        @for (int i = 0; i < (Model.Telefones?.Count ?? 0); i++)
+        {
+            <div class="row g-2 align-items-end mb-2 tel-row">
+                <div class="col-md-3">
+                    <label class="form-label">Telefone</label>
+                    <input class="form-control tel-input" name="Telefones[@i].Numero" value="@Model.Telefones![i].Numero" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Nome</label>
+                    <input class="form-control" name="Telefones[@i].Nome" value="@Model.Telefones![i].Nome" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Função</label>
+                    <input class="form-control" name="Telefones[@i].Funcao" value="@Model.Telefones![i].Funcao" />
+                </div>
+            </div>
+        }
+    </div>
+    <div class="col-12">
+        <button type="button" class="btn btn-outline-primary" onclick="addTel()">Adicionar telefone</button>
+    </div>
+
+    <div class="col-12 d-flex gap-2 mt-3">
+        <button class="btn btn-primary" style="background:#7a117a;border-color:#7a117a">Salvar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const docEl = document.getElementById('doc');
+        const tipoSel = document.getElementById('DocumentoTipo') || document.querySelector('[name="DocumentoTipo"]');
+
+        function applyDocMask() {
+            const tipo = tipoSel ? tipoSel.value : '1';
+            if (tipo == '1') { docEl.value = Masks.maskCpf(docEl.value); }
+            else { docEl.value = Masks.maskCnpj(docEl.value); }
+        }
+        if (docEl) docEl.addEventListener('input', applyDocMask);
+        if (tipoSel) tipoSel.addEventListener('change', applyDocMask);
+
+        Masks.attach('cep', Masks.maskCep);
+
+        function wireTelMasks() {
+            document.querySelectorAll('.tel-input').forEach(el => {
+                el.removeEventListener('input', el._maskHandler || (() => { }));
+                const handler = (e) => { e.target.value = Masks.maskPhone(e.target.value); };
+                el.addEventListener('input', handler);
+                el._maskHandler = handler;
+            });
+        }
+        wireTelMasks();
+
+        function addEmail() {
+            const container = document.getElementById('emails');
+            const idx = container.querySelectorAll('.email-row').length;
+            const row = document.createElement('div');
+            row.className = 'row g-2 align-items-end mb-2 email-row';
+            row.innerHTML = `
+            <div class="col-md-5">
+              <label class="form-label">E-mail</label>
+              <input class="form-control" name="Emails[${idx}].Email" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Nome</label>
+              <input class="form-control" name="Emails[${idx}].Nome" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Função</label>
+              <input class="form-control" name="Emails[${idx}].Funcao" />
+            </div>`;
+            container.appendChild(row);
+        }
+
+        function addTel() {
+            const container = document.getElementById('tels');
+            const idx = container.querySelectorAll('.tel-row').length;
+            const row = document.createElement('div');
+            row.className = 'row g-2 align-items-end mb-2 tel-row';
+            row.innerHTML = `
+            <div class="col-md-3">
+              <label class="form-label">Telefone</label>
+              <input class="form-control tel-input" name="Telefones[${idx}].Numero" />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Nome</label>
+              <input class="form-control" name="Telefones[${idx}].Nome" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Função</label>
+              <input class="form-control" name="Telefones[${idx}].Funcao" />
+            </div>`;
+            container.appendChild(row);
+            wireTelMasks();
+        }
+    </script>
+}

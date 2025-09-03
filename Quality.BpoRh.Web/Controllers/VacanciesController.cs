@@ -1,50 +1,63 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Quality.BpoRh.Application;
 using Quality.BpoRh.Domain;
+using Quality.BpoRh.Application; // IVacancyService
+using Microsoft.AspNetCore.Authorization;
+using Quality.BpoRh.Infrastructure.Identity;
+
 namespace Quality.BpoRh.Web.Controllers;
-[Authorize]
-public class VacanciesController : Controller
+
+[ApiController]
+[Route("api/v1/tenants/{tenantId:guid}/vacancies")]
+public class VacanciesController : ControllerBase
 {
     private readonly IVacancyService _service;
-    public VacanciesController(IVacancyService service) => _service = service;
-    private Guid CurrentTenantId => Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"); // Tenant demo
-    public async Task<IActionResult> Index() => View(await _service.GetAllAsync(CurrentTenantId));
-    public IActionResult Create() => View(new Vacancy());
-    [HttpPost][ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Vacancy model)
+
+    public VacanciesController(IVacancyService service)
     {
-        if (!ModelState.IsValid) return View(model);
-        model.TenantId = CurrentTenantId;
-        await _service.CreateAsync(model);
-        return RedirectToAction(nameof(Index));
+        _service = service;
     }
-    public async Task<IActionResult> Edit(Guid id)
+
+    /// <summary>Lista todas as vagas do tenant</summary>
+    [HttpGet]
+    public async Task<ActionResult<List<Vacancy>>> GetAll(Guid tenantId)
     {
-        var v = await _service.GetByIdAsync(id, CurrentTenantId);
-        if (v is null) return NotFound();
-        return View(v);
+        var list = await _service.GetAllAsync(tenantId);
+        return Ok(list);
     }
-    [HttpPost][ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(Guid id, Vacancy model)
+
+    /// <summary>Obtém uma vaga específica</summary>
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<Vacancy>> GetById(Guid tenantId, Guid id)
     {
-        if (id != model.Id) return BadRequest();
-        if (!ModelState.IsValid) return View(model);
-        model.TenantId = CurrentTenantId;
-        await _service.UpdateAsync(model);
-        return RedirectToAction(nameof(Index));
+        var item = await _service.GetByIdAsync(id, tenantId);
+        return item is null ? NotFound() : Ok(item);
     }
-    public async Task<IActionResult> Delete(Guid id)
+
+    /// <summary>Cria uma nova vaga</summary>
+    [HttpPost]
+    public async Task<ActionResult<Vacancy>> Create(Guid tenantId, [FromBody] Vacancy vacancy)
     {
-        var v = await _service.GetByIdAsync(id, CurrentTenantId);
-        if (v is null) return NotFound();
-        return View(v);
+        // Mantém o seu modelo/serviço como está, sem DTO por enquanto.
+        vacancy.TenantId = tenantId; // garante o tenant do path
+        var created = await _service.CreateAsync(vacancy);
+        return CreatedAtAction(nameof(GetById), new { tenantId, id = created.Id }, created);
     }
-    [HttpPost, ActionName("Delete")][ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(Guid id)
+
+    /// <summary>Atualiza uma vaga</summary>
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Update(Guid tenantId, Guid id, [FromBody] Vacancy vacancy)
     {
-        await _service.DeleteAsync(id, CurrentTenantId);
-        return RedirectToAction(nameof(Index));
+        if (vacancy.Id != id) return BadRequest("Id do corpo difere do Id da rota.");
+        vacancy.TenantId = tenantId; // garante o tenant do path
+        await _service.UpdateAsync(vacancy);
+        return NoContent();
     }
-    public async Task<IActionResult> Kanban() => View(await _service.GetAllAsync(CurrentTenantId));
+
+    /// <summary>Remove uma vaga</summary>
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid tenantId, Guid id)
+    {
+        await _service.DeleteAsync(id, tenantId);
+        return NoContent();
+    }
 }

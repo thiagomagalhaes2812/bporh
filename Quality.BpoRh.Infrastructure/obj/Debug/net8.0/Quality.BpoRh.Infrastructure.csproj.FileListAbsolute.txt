@@ -1,0 +1,6 @@
+C:\bporh\project\Quality.BpoRh.Infrastructure\obj\Debug\net8.0\Quality.BpoRh.Infrastructure.csproj.AssemblyReference.cache
+C:\bporh\project\Quality.BpoRh.Infrastructure\obj\Debug\net8.0\Quality.BpoRh.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\bporh\project\Quality.BpoRh.Infrastructure\obj\Debug\net8.0\Quality.BpoRh.Infrastructure.AssemblyInfoInputs.cache
+C:\bporh\project\Quality.BpoRh.Infrastructure\obj\Debug\net8.0\Quality.BpoRh.Infrastructure.AssemblyInfo.cs
+C:\bporh\project\Quality.BpoRh.Infrastructure\obj\Debug\net8.0\Quality.BpoRh.Infrastructure.csproj.CoreCompileInputs.cache
+C:\bporh\project\Quality.BpoRh.Infrastructure\obj\Debug\net8.0\Quality.BpoRh.Infrastructure.sourcelink.json

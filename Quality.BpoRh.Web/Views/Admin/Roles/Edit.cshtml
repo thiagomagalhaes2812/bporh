@@ -1,0 +1,33 @@
+@model Quality.BpoRh.Web.Controllers.Admin.RolesController.EditVm
+@{
+  ViewData["Title"] = "Renomear cargo";
+}
+@section Breadcrumb{
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-3">
+      <li class="breadcrumb-item"><a href="/home">Home</a></li>
+      <li class="breadcrumb-item"><a href="/admin/roles">Cargos & Permissões</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Renomear</li>
+    </ol>
+  </nav>
+}
+<partial name="~/Views/Shared/_AdminNav.cshtml" />
+
+<div class="card card-brand">
+  <div class="card-body">
+    <h1 class="h5 mb-3">Renomear cargo</h1>
+    <form method="post" class="row g-3">
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="Id" />
+      <div class="col-md-6">
+        <label class="form-label">Nome</label>
+        <input asp-for="Name" class="form-control" />
+        <span class="text-danger" asp-validation-for="Name"></span>
+      </div>
+      <div class="col-12 mt-2 d-flex gap-2">
+        <button class="btn btn-primary">Salvar</button>
+        <a class="btn btn-outline-secondary" href="/admin/roles">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

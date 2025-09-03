@@ -1,0 +1,60 @@
+@model Quality.BpoRh.Web.Areas.Financeiro.Models.ClientePlanoCreateVm
+@{
+    ViewData["Title"] = "Associar Plano ao Cliente";
+    var cliente = ViewBag.Cliente as Quality.BpoRh.Domain.Financeiro.Cliente
+                  ?? new Quality.BpoRh.Domain.Financeiro.Cliente();
+    var planos = ViewBag.Planos as List<Quality.BpoRh.Domain.Financeiro.Plano>
+                 ?? new List<Quality.BpoRh.Domain.Financeiro.Plano>();
+    var adicionais = ViewBag.Adicionais as List<Quality.BpoRh.Domain.Financeiro.PlanoAdicional>
+                     ?? new List<Quality.BpoRh.Domain.Financeiro.PlanoAdicional>();
+}
+<h2>Plano para @cliente.NomeRazao</h2>
+
+<form method="post" class="row g-3">
+    <input type="hidden" asp-for="ClienteId" />
+    <div class="col-md-5">
+        <label class="form-label">Plano</label>
+        <select class="form-select" asp-for="PlanoId">
+            <option value="">-- selecione --</option>
+            @foreach (var p in planos)
+            {
+                <option value="@p.Id">@p.Nome</option>
+}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Início Vigência</label>
+        <input type="date" class="form-control" asp-for="InicioVigencia" />
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">Adicionais</div>
+            <div class="card-body">
+                @for (int i = 0; i < adicionais.Count; i++)
+                {
+                    <div class="row align-items-center mb-2">
+                        <div class="col-md-6">
+                            <input type="hidden" name="Adicionais[@i].PlanoAdicionalId" value="@adicionais[i].Id" />
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="chk@i" onchange="document.getElementById('qtd@i').disabled = !this.checked;">
+                                <label class="form-check-label" for="chk@i">@adicionais[i].Nome</label>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <input class="form-control" id="qtd@i" type="number" name="Adicionais[@i].Quantidade" min="1" placeholder="Qtd." disabled />
+                        </div>
+                        <div class="col-md-4 text-muted">
+                            @(adicionais[i].PrecoPorFuncionario ? "Valor por funcionário" : "Valor fixo") — @adicionais[i].ValorBase.ToString("C")
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary" style="background:#7a117a;border-color:#7a117a">Salvar</button>
+        <a class="btn btn-outline-secondary" asp-area="Financeiro" asp-controller="Clientes" asp-action="Index">Cancelar</a>
+    </div>
+</form>

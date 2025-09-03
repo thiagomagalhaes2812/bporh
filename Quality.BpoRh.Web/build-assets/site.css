@@ -1,0 +1,8 @@
+:root{
+  --cui-primary:#2563EB; --cui-secondary:#64748B; --cui-success:#16A34A; --cui-info:#0891B2; --cui-warning:#D97706; --cui-danger:#DC2626; --cui-body-bg:#f8fafc;
+}
+.sidebar-brand{font-size:1rem;}
+.header .avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.nav-link.active{background:rgba(37,99,235,.12);color:var(--cui-primary);}
+.card-kpi .card-body{display:flex;align-items:center;gap:.75rem;}
+.card-kpi .display-6{line-height:1;}

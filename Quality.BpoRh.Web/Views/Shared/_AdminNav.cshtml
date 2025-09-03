@@ -1,0 +1,15 @@
+@{
+    var path = (ViewContext?.HttpContext?.Request?.Path.Value ?? string.Empty).ToLowerInvariant();
+
+    // evita conflitos de aspas no atributo class
+    var usersActive = path.StartsWith("/admin/users") ? "active" : string.Empty;
+    var rolesActive = path.StartsWith("/admin/roles") ? "active" : string.Empty;
+}
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item">
+    <a class="nav-link @usersActive" href="/admin/users">Usuários</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link @rolesActive" href="/admin/roles">Cargos & Permissões</a>
+  </li>
+</ul>

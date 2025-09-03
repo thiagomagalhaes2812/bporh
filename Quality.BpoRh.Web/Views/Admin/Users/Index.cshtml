@@ -1,0 +1,63 @@
+@model Quality.BpoRh.Web.Controllers.Admin.UsersController.ListVm
+@{
+  ViewData["Title"] = "Usuários";
+}
+@section Breadcrumb{
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-3">
+      <li class="breadcrumb-item"><a href="/home">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Usuários</li>
+    </ol>
+  </nav>
+}
+<partial name="~/Views/Shared/_AdminNav.cshtml" />
+
+<div class="card card-brand">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h5 m-0">Usuários</h1>
+      <a class="btn btn-primary" href="/admin/users/create">Novo usuário</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+      <div class="col-md-6">
+        <input name="q" class="form-control" placeholder="Buscar por e-mail ou nome" value="@Model.Q" />
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-outline-secondary">Buscar</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>Email</th><th>Nome</th><th>Interno</th><th>Tenant</th><th>Roles</th><th class="text-end" style="width:240px">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+        @foreach (var u in Model.Items)
+        {
+          <tr>
+            <td>@u.Email</td>
+            <td>@u.DisplayName</td>
+            <td>@(u.IsInternal ? "Sim" : "Não")</td>
+            <td>@u.TenantId</td>
+            <td>
+              @foreach (var r in u.Roles){ <span class="badge badge-light me-1">@r</span> }
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="/admin/users/@u.Id/edit">Editar</a>
+              <a class="btn btn-sm btn-outline-secondary" href="/admin/users/@u.Id/reset-password">Senha</a>
+              <form method="post" action="/admin/users/@u.Id/delete" class="d-inline" onsubmit="return confirm('Excluir usuário?');">
+                @Html.AntiForgeryToken()
+                <button class="btn btn-sm btn-outline-danger">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

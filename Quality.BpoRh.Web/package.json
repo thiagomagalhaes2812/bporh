@@ -1,0 +1,25 @@
+@'
+{
+  "name": "quality-bporh-webui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm run build:ui",
+    "clean:ui": "rimraf ./wwwroot/lib/coreui && rimraf ./wwwroot/lib/chartjs && rimraf ./wwwroot/css/site.css",
+    "build:ui": "npm run copy:coreui && npm run copy:icons && npm run copy:chartjs && npm run copy:site",
+    "copy:coreui": "mkdirp ./wwwroot/lib/coreui/css ./wwwroot/lib/coreui/js && robocopy ./node_modules/@coreui/coreui/dist/css ./wwwroot/lib/coreui/css coreui*.min.css /NFL /NDL /NJH /NJS /NC & robocopy ./node_modules/@coreui/coreui/dist/js ./wwwroot/lib/coreui/js coreui.bundle.min.js /NFL /NDL /NJH /NJS /NC & exit 0",
+    "copy:icons": "mkdirp ./wwwroot/lib/coreui && robocopy ./node_modules/@coreui/icons/css ./wwwroot/lib/coreui icons.min.css /NFL /NDL /NJH /NJS /NC & robocopy ./node_modules/@coreui/icons/fonts ./wwwroot/lib/coreui/fonts *.* /E /NFL /NDL /NJH /NJS /NC & exit 0",
+    "copy:chartjs": "mkdirp ./wwwroot/lib/chartjs && robocopy ./node_modules/chart.js/dist ./wwwroot/lib/chartjs chart.umd.js chart.umd.min.js /NFL /NDL /NJH /NJS /NC & exit 0",
+    "copy:site": "mkdirp ./wwwroot/css && copy /Y ./build-assets/site.css ./wwwroot/css/site.css"
+  },
+  "devDependencies": {
+    "mkdirp": "^3.0.1",
+    "rimraf": "^6.0.1"
+  },
+  "dependencies": {
+    "@coreui/coreui": "^5.0.0",
+    "@coreui/icons": "^3.0.0",
+    "chart.js": "^4.4.4"
+  }
+}
+'@ | Set-Content -Path .\package.json -Encoding ascii

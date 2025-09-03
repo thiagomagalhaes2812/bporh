@@ -1,0 +1,75 @@
+@model Quality.BpoRh.Domain.Financeiro.Plano
+@{
+    ViewData["Title"] = "Editar Plano";
+}
+<h2>Plano: @Model.Nome</h2>
+
+<form method="post" class="row g-3">
+  <div class="col-md-5">
+    <label class="form-label">Nome</label>
+    <input class="form-control" asp-for="Nome" />
+  </div>
+  <div class="col-md-5">
+    <label class="form-label">Descrição</label>
+    <input class="form-control" asp-for="Descricao" />
+  </div>
+  <div class="col-md-2 form-check d-flex align-items-end">
+    <input class="form-check-input me-2" type="checkbox" asp-for="Ativo" />
+    <label class="form-check-label">Ativo</label>
+  </div>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary" style="background:#7a117a;border-color:#7a117a">Salvar</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+  </div>
+</form>
+
+<div class="row mt-4">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Itens do Plano</strong>
+        <form method="post" asp-action="AddItem" asp-route-id="@Model.Id" class="d-flex gap-2">
+          <input name="nome" class="form-control" placeholder="Nome do item" required />
+          <input name="observacao" class="form-control" placeholder="Observação (opcional)" />
+          <button class="btn btn-sm btn-success">Adicionar</button>
+        </form>
+      </div>
+      <ul class="list-group list-group-flush">
+        @foreach (var i in Model.Itens.OrderBy(x => x.Nome))
+        {
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>@i.Nome <small class="text-muted">@i.Observacao</small></span>
+            <form method="post" asp-action="RemoveItem" asp-route-id="@Model.Id" asp-route-itemId="@i.Id" onsubmit="return confirm('Remover item?');">
+              <button class="btn btn-sm btn-outline-danger">Remover</button>
+            </form>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Faixas de Preço (por nº de funcionários)</strong>
+        <form method="post" asp-action="AddFaixa" asp-route-id="@Model.Id" class="d-flex gap-2">
+          <input name="min" type="number" class="form-control" placeholder="Min" required />
+          <input name="max" type="number" class="form-control" placeholder="Max (vazio = ilimitado)" />
+          <input name="valorMensal" type="number" step="0.01" class="form-control" placeholder="Valor mensal" required />
+          <button class="btn btn-sm btn-success">Adicionar</button>
+        </form>
+      </div>
+      <ul class="list-group list-group-flush">
+        @foreach (var f in Model.Faixas.OrderBy(x=>x.MinFuncionarios))
+        {
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>@f.MinFuncionarios - @(f.MaxFuncionarios?.ToString() ?? "∞") | <strong>@f.ValorMensal.ToString("C")</strong></span>
+            <form method="post" asp-action="RemoveFaixa" asp-route-id="@Model.Id" asp-route-faixaId="@f.Id" onsubmit="return confirm('Remover faixa?');">
+              <button class="btn btn-sm btn-outline-danger">Remover</button>
+            </form>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

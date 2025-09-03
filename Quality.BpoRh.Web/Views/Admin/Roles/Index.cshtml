@@ -1,0 +1,42 @@
+@model IEnumerable<Quality.BpoRh.Infrastructure.Identity.AppRole>
+@{
+  ViewData["Title"] = "Cargos & Permissões";
+}
+@section Breadcrumb{
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-3">
+      <li class="breadcrumb-item"><a href="/home">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Cargos & Permissões</li>
+    </ol>
+  </nav>
+}
+<partial name="~/Views/Shared/_AdminNav.cshtml" />
+
+<div class="card card-brand">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h5 m-0">Cargos & Permissões</h1>
+      <a class="btn btn-primary" href="/admin/roles/create">Novo cargo</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th>Nome</th><th class="text-end" style="width:240px">Ações</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+          <tr>
+            <td>@r.Name</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="/admin/roles/@r.Id/edit">Renomear</a>
+              <a class="btn btn-sm btn-outline-secondary" href="/admin/roles/@r.Id/claims">Permissões</a>
+            </td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

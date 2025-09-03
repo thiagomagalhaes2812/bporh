@@ -1,0 +1,21 @@
+@{
+    Layout = null;
+    var title = ViewData["Title"] as string ?? "Entrar";
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@title</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@coreui/coreui@@5/dist/css/coreui.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@coreui/icons@@3/css/icons.min.css" />
+  <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="theme-light auth-body">
+  <main class="d-flex align-items-center justify-content-center min-vh-100 py-4">
+    @RenderBody()
+  </main>
+  @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,38 +1,61 @@
-using Microsoft.AspNetCore.Identity;
+using System;
+using System.Linq;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Quality.BpoRh.Domain;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Quality.BpoRh.Domain;                       // Vacancy
+using Quality.BpoRh.Infrastructure.Identity;      // AppUser, AppRole
 
-namespace Quality.BpoRh.Infrastructure;
-
-public class AppDbContext : IdentityDbContext<IdentityUser>
+namespace Quality.BpoRh.Infrastructure
 {
-    public DbSet<Tenant> Tenants => Set<Tenant>();
-    public DbSet<Employee> Employees => Set<Employee>();
-    public DbSet<Vacancy> Vacancies => Set<Vacancy>();
-    public DbSet<Candidate> Candidates => Set<Candidate>();
-
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
-
-    protected override void OnModelCreating(ModelBuilder builder)
+    public sealed class AppDbContext : IdentityDbContext<AppUser, AppRole, Guid>
     {
-        base.OnModelCreating(builder);
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        builder.Entity<Tenant>().ToTable("tenants");
-        builder.Entity<Employee>().ToTable("employees");
-        builder.Entity<Vacancy>().ToTable("vacancies");
-        builder.Entity<Candidate>().ToTable("candidates");
+        // Seu agregado existente:
+        public DbSet<Vacancy> Vacancies { get; set; } = default!;
 
-        builder.Entity<Vacancy>().Property(p => p.Title).HasMaxLength(180).IsRequired();
-        builder.Entity<Vacancy>().Property(p => p.Status).HasMaxLength(32).HasDefaultValue("Open");
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder); // importante p/ Identity
+
+            // Aplica IEntityTypeConfiguration<> do assembly Infrastructure (se houver)
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+
+            // Conversões auxiliares DateOnly/TimeOnly (seguras para provedores sem suporte nativo)
+            var dateOnlyConverter = new ValueConverter<DateOnly, DateTime>(
+                to => to.ToDateTime(TimeOnly.MinValue),
+                from => DateOnly.FromDateTime(from));
+
+            var nullableDateOnlyConverter = new ValueConverter<DateOnly?, DateTime?>(
+                to => to.HasValue ? to.Value.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                from => from.HasValue ? DateOnly.FromDateTime(from.Value) : (DateOnly?)null);
+
+            var timeOnlyConverter = new ValueConverter<TimeOnly, TimeSpan>(
+                to => to.ToTimeSpan(),
+                from => TimeOnly.FromTimeSpan(from));
+
+            var nullableTimeOnlyConverter = new ValueConverter<TimeOnly?, TimeSpan?>(
+                to => to.HasValue ? to.Value.ToTimeSpan() : (TimeSpan?)null,
+                from => from.HasValue ? TimeOnly.FromTimeSpan(from.Value) : (TimeOnly?)null);
+
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                var clr = entityType.ClrType;
+                var entity = modelBuilder.Entity(clr);
+
+                foreach (var p in clr.GetProperties().Where(p => p.PropertyType == typeof(DateOnly)))
+                    entity.Property(p.Name).HasConversion(dateOnlyConverter);
+
+                foreach (var p in clr.GetProperties().Where(p => p.PropertyType == typeof(DateOnly?)))
+                    entity.Property(p.Name).HasConversion(nullableDateOnlyConverter);
+
+                foreach (var p in clr.GetProperties().Where(p => p.PropertyType == typeof(TimeOnly)))
+                    entity.Property(p.Name).HasConversion(timeOnlyConverter);
+
+                foreach (var p in clr.GetProperties().Where(p => p.PropertyType == typeof(TimeOnly?)))
+                    entity.Property(p.Name).HasConversion(nullableTimeOnlyConverter);
+            }
+        }
     }
-    // OPCIONAL: nomes de tabelas do Identity em snake_case
-    builder.Entity<IdentityUser>().ToTable("aspnet_users");
-    builder.Entity<IdentityRole>().ToTable("aspnet_roles");
-    builder.Entity<IdentityUserRole<string>>().ToTable("aspnet_user_roles");
-    builder.Entity<IdentityUserClaim<string>>().ToTable("aspnet_user_claims");
-    builder.Entity<IdentityUserLogin<string>>().ToTable("aspnet_user_logins");
-    builder.Entity<IdentityRoleClaim<string>>().ToTable("aspnet_role_claims");
-    builder.Entity<IdentityUserToken<string>>().ToTable("aspnet_user_tokens");
-
 }

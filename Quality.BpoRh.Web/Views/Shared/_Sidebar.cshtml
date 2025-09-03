@@ -1,0 +1,126 @@
+@{
+    var currentController = (ViewContext?.RouteData?.Values["controller"]?.ToString() ?? "").ToLowerInvariant();
+
+    Func<string, bool> IsActive = (controller) => currentController == (controller ?? "").ToLowerInvariant();
+
+    Func<IEnumerable<string>, bool> AnyActive = (controllers) =>
+    {
+        if (controllers == null) return false;
+        foreach (var c in controllers) if (IsActive(c)) return true;
+        return false;
+    };
+
+    // Permissões por role
+    Func<string[], bool> Can = (roles) =>
+    {
+        if (roles == null || roles.Length == 0) return true;
+        var u = Context?.User;
+        if (u?.Identity?.IsAuthenticated != true) return false;
+        foreach (var r in roles) if (u.IsInRole(r)) return true;
+        return false;
+    };
+
+    var jornadaControllers = new[] { "Recrutamento", "Onboarding", "Treinamentos", "AgendaLideranca", "Clima", "Desempenho", "Comunicacao", "Offboarding" };
+    var adminControllers = new[] { "Admin", "Usuarios", "Permissoes", "Integracoes" };
+
+    var jornadaOpen = AnyActive(jornadaControllers);
+    var adminOpen = AnyActive(adminControllers);
+}
+<nav class="side-body">
+    <div class="side-section-title">Geral</div>
+
+    @if (Can(new[] { "Admin", "RH", "Lideranca" }))
+    {
+        <a class="side-link @(IsActive("Dashboard") ? "active" : "")" asp-controller="Dashboard" asp-action="Index">
+            <i class="cil-speedometer me-2"></i> Dashboard Executivo
+        </a>
+    }
+
+    <div class="side-section-title">Jornada do Colaborador</div>
+
+    <!-- Grupo: Jornada -->
+    <div class="side-group@(jornadaOpen ? " open" : "")" id="grp-jornada">
+        <button type="button"
+                class="side-toggle"
+                aria-controls="grp-jornada-items"
+                aria-expanded="@(jornadaOpen.ToString().ToLower())">
+            <i class="cil-people me-2"></i> Jornada
+            <span class="chev" aria-hidden="true"></span>
+        </button>
+        <ul class="side-items" id="grp-jornada-items">
+            @if (Can(new[] { "Admin", "RH" }))
+            {
+                <li><a class="side-sublink @(IsActive("Recrutamento") ? "active" : "")" asp-controller="Recrutamento" asp-action="Index">Recrutamento & Seleção</a></li>
+}
+            @if (Can(new[] { "Admin", "RH" }))
+            {
+                <li><a class="side-sublink @(IsActive("Onboarding") ? "active" : "")" asp-controller="Onboarding" asp-action="Index">Onboarding</a></li>
+}
+            @if (Can(new[] { "Admin", "RH" }))
+            {
+                <li><a class="side-sublink @(IsActive("Treinamentos") ? "active" : "")" asp-controller="Treinamentos" asp-action="Index">Treinamentos</a></li>
+}
+            @if (Can(new[] { "Admin", "RH", "Lideranca" }))
+            {
+                <li><a class="side-sublink @(IsActive("AgendaLideranca") ? "active" : "")" asp-controller="AgendaLideranca" asp-action="Index">Agenda da Liderança</a></li>
+}
+            @if (Can(new[] { "Admin", "RH", "Lideranca" }))
+            {
+                <li><a class="side-sublink @(IsActive("Clima") ? "active" : "")" asp-controller="Clima" asp-action="Index">Clima & Engajamento</a></li>
+}
+            @if (Can(new[] { "Admin", "RH", "Lideranca" }))
+            {
+                <li><a class="side-sublink @(IsActive("Desempenho") ? "active" : "")" asp-controller="Desempenho" asp-action="Index">Desempenho</a></li>
+}
+            @if (Can(new[] { "Admin", "RH" }))
+            {
+                <li><a class="side-sublink @(IsActive("Comunicacao") ? "active" : "")" asp-controller="Comunicacao" asp-action="Index">Comunicação Interna</a></li>
+}
+            @if (Can(new[] { "Admin", "RH" }))
+            {
+                <li><a class="side-sublink @(IsActive("Offboarding") ? "active" : "")" asp-controller="Offboarding" asp-action="Index">Offboarding</a></li>
+}
+        </ul>
+    </div>
+
+    <!-- Grupo: Administração -->
+    <div class="side-group@(adminOpen ? " open" : "")" id="grp-admin">
+        <button type="button"
+                class="side-toggle"
+                aria-controls="grp-admin-items"
+                aria-expanded="@(adminOpen.ToString().ToLower())">
+            <i class="cil-settings me-2"></i> Administração
+            <span class="chev" aria-hidden="true"></span>
+        </button>
+        <ul class="side-items" id="grp-admin-items">
+            @if (Can(new[] { "Admin" }))
+            {
+                <li><a class="side-sublink @(IsActive("Admin") ? "active" : "")" asp-controller="Admin" asp-action="Index">Painel</a></li>
+                <li><a class="side-sublink @(IsActive("Usuarios") ? "active" : "")" asp-controller="Usuarios" asp-action="Index">Usuários</a></li>
+                <li><a class="side-sublink @(IsActive("Permissoes") ? "active" : "")" asp-controller="Permissoes" asp-action="Index">Perfis & Permissões</a></li>
+                <li><a class="side-sublink @(IsActive("Integracoes") ? "active" : "")" asp-controller="Integracoes" asp-action="Index">Integrações</a></li>
+            }
+        </ul>
+    </div>
+</nav>
+@{
+    var route = ViewContext?.RouteData;
+    var ctrl = route?.Values["controller"]?.ToString() ?? "";
+    var area = route?.Values["area"]?.ToString() ?? "";
+    Func<string, string, string> active = (a, c) => (area == a && ctrl == c) ? "active" : "";
+}
+<nav class="nav flex-column p-3">
+    <a class="nav-link d-flex align-items-center gap-2 @((area=="" && ctrl=="Home")?"active":"")" asp-area="" asp-controller="Home" asp-action="Index">
+        Dashboard
+    </a>
+
+    <div class="mt-3 mb-1 text-uppercase small text-muted">Financeiro</div>
+    <a class="nav-link @active("Financeiro","Clientes")" asp-area="Financeiro" asp-controller="Clientes" asp-action="Index">Clientes</a>
+    <a class="nav-link @active("Financeiro","Planos")" asp-area="Financeiro" asp-controller="Planos" asp-action="Index">Planos</a>
+    <a class="nav-link @active("Financeiro","Adicionais")" asp-area="Financeiro" asp-controller="Adicionais" asp-action="Index">Adicionais</a>
+    <a class="nav-link @active("Financeiro","Acompanhamento")" asp-area="Financeiro" asp-controller="Acompanhamento" asp-action="Index">Acompanhamento</a>
+
+    <div class="mt-3 mb-1 text-uppercase small text-muted">Outros Módulos</div>
+    <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Executivo">Dashboard Executivo</a>
+    <a class="nav-link" asp-area="" asp-controller="Relatorios" asp-action="Index">Relatórios</a>
+</nav>

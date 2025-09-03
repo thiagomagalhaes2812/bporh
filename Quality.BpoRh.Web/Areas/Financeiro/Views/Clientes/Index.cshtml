@@ -1,0 +1,54 @@
+@model IEnumerable<Quality.BpoRh.Domain.Financeiro.Cliente>
+@{
+    ViewData["Title"] = "Clientes";
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2>Clientes</h2>
+  <a class="btn btn-primary" style="background:#7a117a;border-color:#7a117a"
+     asp-area="Financeiro" asp-controller="Clientes" asp-action="Create">Novo Cliente</a>
+</div>
+
+@if (TempData["ok"] != null)
+{
+  <div class="alert alert-success">@TempData["ok"]</div>
+}
+
+@if (!Model.Any())
+{
+  <div class="alert alert-info">Nenhum cliente cadastrado.</div>
+}
+else
+{
+  <div class="card">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Documento</th>
+            <th>Nome/Razão Social</th>
+            <th class="text-center">Qtd Funcionários</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+          <tr>
+            <td>@c.Documento</td>
+            <td>@c.NomeRazao</td>
+            <td class="text-center">@c.QuantidadeFuncionarios</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary"
+                 asp-area="Financeiro" asp-controller="Clientes" asp-action="Edit" asp-route-id="@c.Id">Editar</a>
+              <form method="post" asp-area="Financeiro" asp-controller="Clientes" asp-action="Delete" asp-route-id="@c.Id"
+                    class="d-inline" onsubmit="return confirm('Remover cliente?');">
+                <button class="btn btn-sm btn-outline-danger">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

@@ -1,0 +1,30 @@
+@model IEnumerable<Quality.BpoRh.Domain.Financeiro.Plano>
+@{
+    ViewData["Title"] = "Planos";
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2>Planos</h2>
+  <a class="btn btn-primary" style="background:#7a117a;border-color:#7a117a" asp-action="Create">Novo Plano</a>
+</div>
+@if (TempData["ok"] != null) { <div class="alert alert-success">@TempData["ok"]</div> }
+
+<div class="row">
+@foreach (var p in Model.OrderBy(x=>x.Nome))
+{
+  <div class="col-md-6 col-lg-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h5 class="card-title">@p.Nome</h5>
+          <span class="badge @(p.Ativo?"bg-success":"bg-secondary")">@(p.Ativo?"Ativo":"Inativo")</span>
+        </div>
+        <p class="text-muted">@p.Descricao</p>
+        <div class="small text-body-secondary">Itens: @p.Itens?.Count ?? 0 | Faixas: @p.Faixas?.Count ?? 0</div>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-flex gap-2">
+        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@p.Id">Editar</a>
+      </div>
+    </div>
+  </div>
+}
+</div>
